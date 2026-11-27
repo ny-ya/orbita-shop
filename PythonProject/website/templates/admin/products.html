@@ -1,0 +1,38 @@
+{# extends: беремо каркас з base.html і заповнюємо лише блоки #}
+{% extends "admin/base.html" %}
+{% block title %}Товари{% endblock %}
+{% block content %}
+<div class="head">
+  <h1>Товари</h1>
+  <a class="btn" href="{{ url_for('add_product') }}">+ Додати товар</a>
+</div>
+<!-- Три плитки статистики (stats передає admin_products() в app.py) -->
+<div class="stats">
+  <div><b>{{ stats.products }}</b><span>Товарів</span></div>
+  <div><b>{{ stats.orders }}</b><span>Замовлень</span></div>
+  <div><b>{{ stats.users }}</b><span>Користувачів</span></div>
+</div>
+<table>
+  <tr><th>ID</th><th>Назва</th><th>Категорія</th><th>Ціна</th><th>Статус</th><th>Дії</th></tr>
+  {% for p in products %}
+  <tr>
+    <td>{{ p.id }}</td>
+    <td>{{ p.name }}</td>
+    <td>{{ p.category.name if p.category else "—" }}</td>   {# якщо категорії нема, показуємо "—" #}
+    <td>{{ p.price }} грн</td>
+    <td>{{ "Активний" if p.is_available else "Прихований" }}</td>   {# залежить від is_available #}
+    <td class="actions">
+      <a href="{{ url_for('edit_product', product_id=p.id) }}">Редагувати</a>
+      {# "Сховати/Показати" шле POST на toggle_product і перемикає is_available #}
+      <form method="post" action="{{ url_for('toggle_product', product_id=p.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="link-btn" type="submit">{{ "Сховати" if p.is_available else "Показати" }}</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  {# else у циклі спрацьовує, коли список порожній #}
+  <tr><td colspan="6">Товарів ще немає</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{# Одна форма на два випадки: product=None -> новий товар, інакше редагуємо наявний #}
+{% block title %}{{ "Редагування" if product else "Новий товар" }}{% endblock %}
+{% block content %}
+<h1>{{ "Редагувати товар" if product else "Додати товар" }}</h1>
+<form method="post" class="form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {# request.form.get(...) повертає те, що ввели (якщо була помилка), інакше значення з бази #}
+  <label>Назва <input name="name" required value="{{ request.form.get('name', product.name if product else '') }}"></label>
+  <label>Ціна, грн <input name="price" required inputmode="decimal" value="{{ request.form.get('price', product.price if product else '') }}"></label>
+  <label>Категорія
+    <select name="category_id">
+      <option value="">— без категорії —</option>
+      {% for c in categories %}
+      {# selected ставимо категорії, яка зараз у товару #}
+      <option value="{{ c.id }}" {{ 'selected' if (product and product.category_id == c.id) }}>{{ c.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Посилання на фото <input name="image_url" value="{{ request.form.get('image_url', product.image_url or '' if product else '') }}"></label>
+  <label>Опис <textarea name="description" rows="4">{{ request.form.get('description', product.description or '' if product else '') }}</textarea></label>
+  <div class="row">
+    <button class="btn" type="submit">Зберегти</button>
+    <a href="{{ url_for('admin_products') }}">Скасувати</a>
+  </div>
+</form>
+{% endblock %}

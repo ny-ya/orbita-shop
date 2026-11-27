@@ -1,0 +1,55 @@
+{# Сторінка "Дякуємо". order передає order_done() в app.py #}
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Замовлення оформлено — Orbita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/shop.css') }}">
+</head>
+<body>
+<div class="pd">
+  <header class="pd-header">
+    <a href="{{ url_for('index') }}" class="pd-logo">ORBITA</a>
+    <div class="pd-nav"><a href="{{ url_for('index') }}">На головну</a></div>
+  </header>
+
+  <section class="co-main">
+    <p class="pd-eyebrow">Дякуємо!</p>
+    <h1 class="co-title">Замовлення №{{ order.id }} прийнято</h1>
+    <p class="pd-text">Ми зв'яжемося з вами за номером {{ order.phone }}, щоб підтвердити замовлення. Статус: <b>{{ STATUS_LABELS.get(order.status, order.status) }}</b>.</p>
+
+    <div class="co-grid">
+      <div class="co-form">
+        <h2>Склад замовлення</h2>
+        {# Ціна тут та, що була в момент покупки, пізніша зміна в адмінці її не зачепить #}
+        {% for it in order.items %}
+        <div class="co-line"><span>{{ it.product.name }} × {{ it.quantity }}</span><span>{{ it.price * it.quantity }} ₴</span></div>
+        {% endfor %}
+        <div class="co-line co-total"><span>Разом</span><span>{{ order.total }} ₴</span></div>
+      </div>
+
+      <aside class="co-summary">
+        <h2>Дані замовлення</h2>
+        <div class="co-kv"><span>Отримувач</span><b>{{ order.customer_name }}</b></div>
+        <div class="co-kv"><span>Телефон</span><b>{{ order.phone }}</b></div>
+        <div class="co-kv"><span>Пошта</span><b>{{ order.email }}</b></div>
+        <div class="co-kv"><span>Доставка</span><b>{{ DELIVERY_LABELS.get(order.delivery, order.delivery) }}</b></div>
+        <div class="co-kv"><span>Місто</span><b>{{ order.city }}</b></div>
+        {% if order.address %}<div class="co-kv"><span>Адреса</span><b>{{ order.address }}</b></div>{% endif %}
+        <div class="co-kv"><span>Оплата</span><b>{{ PAYMENT_LABELS.get(order.payment, order.payment) }}</b></div>
+        {% if order.comment %}<div class="co-kv"><span>Коментар</span><b>{{ order.comment }}</b></div>{% endif %}
+      </aside>
+    </div>
+  </section>
+
+  <footer class="pd-footer">
+    <span class="pd-logo" style="font-size: 16px;">ORBITA</span>
+    <span class="pd-gray">© 2026 Orbita</span>
+  </footer>
+</div>
+</body>
+</html>

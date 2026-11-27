@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оформлення замовлення — Orbita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/shop.css') }}">
+</head>
+<body>
+<div class="pd">
+
+  <!-- Проста шапка: логотип і повернення в кошик -->
+  <header class="pd-header">
+    <a href="{{ url_for('index') }}" class="pd-logo">ORBITA</a>
+    <div class="pd-nav">
+      <a href="{{ url_for('cart') }}">← Назад у кошик</a>
+    </div>
+  </header>
+
+  <section class="co-main">
+    <h1 class="co-title">Оформлення замовлення</h1>
+
+    {# Помилки валідації (з flash() в checkout) #}
+    {% for m in get_flashed_messages() %}<p class="co-flash">{{ m }}</p>{% endfor %}
+
+    <form method="post" class="co-grid" id="coform">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <!-- ЛІВА ЧАСТИНА: поля форми -->
+      <div class="co-form">
+
+        <h2>1. Контактні дані</h2>
+        {# value="{{ form.name or '' }}": після помилки підставляємо те, що вже ввели #}
+        <label class="co-field"><span>Ім'я та прізвище</span>
+          <input name="name" value="{{ form.name or '' }}" required autocomplete="name"></label>
+        <div class="co-row">
+          <label class="co-field"><span>Телефон</span>
+            <input name="phone" type="tel" value="{{ form.phone or '' }}" placeholder="+380 __ ___ __ __" required autocomplete="tel"></label>
+          <label class="co-field"><span>Пошта</span>
+            <input name="email" type="email" value="{{ form.email or '' }}" required autocomplete="email"></label>
+        </div>
+
+        <h2>2. Доставка</h2>
+        <div class="co-opts">
+          {# Радіокнопки способу доставки; checked ставимо тій, що обрана #}
+          {% for code, label in DELIVERY_LABELS.items() %}
+          <label class="co-opt"><input type="radio" name="delivery" value="{{ code }}" {{ 'checked' if form.delivery == code }}><span>{{ label }}</span></label>
+          {% endfor %}
+        </div>
+        <label class="co-field"><span>Місто</span>
+          <input name="city" value="{{ form.city or '' }}" required autocomplete="address-level2"></label>
+        <label class="co-field" id="addrbox"><span id="addrlabel">Адреса або відділення Нової пошти</span>
+          <input name="address" id="addr" value="{{ form.address or '' }}"></label>
+
+        <h2>3. Оплата</h2>
+        <div class="co-opts">
+          {% for code, label in PAYMENT_LABELS.items() %}
+          <label class="co-opt"><input type="radio" name="payment" value="{{ code }}" {{ 'checked' if form.payment == code }}><span>{{ label }}</span></label>
+          {% endfor %}
+        </div>
+
+        <h2>4. Коментар до замовлення</h2>
+        <label class="co-field"><span>Необов'язково</span>
+          <textarea name="comment" rows="3">{{ form.comment or '' }}</textarea></label>
+      </div>
+
+      <!-- ПРАВА ЧАСТИНА: склад замовлення і кнопка -->
+      <aside class="co-summary">
+        <h2>Ваше замовлення</h2>
+        {% for it in items %}
+        <div class="co-line">
+          <span>{{ it.product.name }} × {{ it.qty }}</span>
+          <span>{{ it.subtotal }} ₴</span>
+        </div>
+        {% endfor %}
+        <div class="co-line co-total"><span>Разом</span><span>{{ total }} ₴</span></div>
+        <p class="pd-gray" style="font-size: 12px; margin: 0;">Вартість доставки оплачується за тарифами перевізника.</p>
+        <button type="submit" class="pd-btn pd-btn-main" style="width: 100%;">Підтвердити замовлення</button>
+        <a href="{{ url_for('cart') }}" class="pd-back">← Змінити склад у кошику</a>
+      </aside>
+    </form>
+  </section>
+
+  <footer class="pd-footer">
+    <span class="pd-logo" style="font-size: 16px;">ORBITA</span>
+    <span class="pd-gray">© 2026 Orbita</span>
+  </footer>
+</div>
+
+<script>
+/* Для самовивозу адреса не потрібна: ховаємо поле. Для інших способів показуємо й робимо обов'язковим */
+(function () {
+  var box = document.getElementById('addrbox'), addr = document.getElementById('addr'), lab = document.getElementById('addrlabel');
+  function upd() {
+    var v = document.querySelector('input[name=delivery]:checked');
+    v = v ? v.value : 'np';
+    box.style.display = v === 'pickup' ? 'none' : '';          // ховаємо при самовивозі
+    addr.required = v !== 'pickup';                              // і не вимагаємо
+    lab.textContent = v === 'courier' ? 'Адреса доставки (вулиця, будинок, квартира)' : 'Відділення Нової пошти (номер і адреса)';
+  }
+  document.querySelectorAll('input[name=delivery]').forEach(function (r) { r.addEventListener('change', upd); });
+  upd();
+})();
+</script>
+</body>
+</html>

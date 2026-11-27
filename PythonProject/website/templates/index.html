@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">                           <!-- кодування -->
+<meta name="viewport" content="width=device-width, initial-scale=1">  <!-- адаптивність для телефона -->
+<title>Orbita — супутникові антени</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">  <!-- шрифт Barlow -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">  <!-- фони секцій, 3D, hover-ефекти -->
+</head>
+<body>
+<!-- Головна обгортка: чорний фон, білий текст -->
+<div style="background: #000; color: #fff; font-family: 'Barlow', system-ui, sans-serif; font-size: 16px; line-height: 1.5; width: 100%; box-sizing: border-box;">
+
+<!-- ================= HERO: перший екран ================= -->
+<section id="top" style="position: relative; min-height: 820px; box-sizing: border-box; padding: 0 48px 80px; display: flex; flex-direction: column;">
+
+<!-- Шапка: логотип, меню, вхід і кошик -->
+<header style="padding: 32px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
+<a href="#top" style="font-weight: 600; font-size: 24px; letter-spacing: 0.35em;">ORBITA</a>  <!-- логотип -->
+<nav aria-label="Головне меню" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 13px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;">
+<a href="#round">Round</a>                       <!-- якорі: прокрутка до секції з таким id -->
+<a href="#panel">Panel</a>
+<a href="#flat">Flat</a>
+<a href="#catalog">Каталог</a>
+</nav>
+<div style="display: flex; gap: 28px; font-size: 13px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;">
+{# current_user дає Flask-Login; is_authenticated = користувач увійшов #}
+{% if current_user.is_authenticated %}
+{# Адмін (is_admin з бази) бачить посилання в адмінку #}
+{% if current_user.is_admin %}<a href="{{ url_for('admin_products') }}">Адмін-панель</a>{% endif %}
+{# Вихід це POST-форма з csrf_token #}
+<form method="post" action="{{ url_for('logout') }}" style="margin: 0;"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" style="background: none; border: 0; color: #fff; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; padding: 0;">Вийти</button></form>
+{% else %}
+{# Гість бачить вхід і реєстрацію #}
+<a href="{{ url_for('login') }}">Увійти</a>
+<a href="{{ url_for('register') }}">Реєстрація</a>
+{% endif %}
+<a href="{{ url_for('cart') }}">Кошик</a>        <!-- кошик видно всім -->
+</div>
+</header>
+
+<!-- Текст зліва, малюнок справа -->
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 48px;">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+<h1 style="margin: 0; font-weight: 600; font-size: 64px; line-height: 1.05; letter-spacing: 0.08em; text-transform: uppercase;">Зв'язок там, де його немає</h1>
+<p style="margin: 0; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: #A8A8A8;">Супутникові антени для дому, дороги та подорожей</p>
+<div>
+<a href="#catalog" style="min-height: 52px; box-sizing: border-box; padding: 0 36px; display: inline-flex; align-items: center; border: 1px solid #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;">Перейти до каталогу</a>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center;">
+<!-- SVG-малюнок: Земля й орбіти, намальовані кодом -->
+<svg viewBox="0 0 480 420" width="100%" style="max-width: 480px; height: auto;" fill="none" stroke="#fff" stroke-width="1.5" role="img" aria-label="Орбіти навколо Землі та супутники">
+<circle cx="240" cy="210" r="70" stroke-width="2"/>   <!-- Земля -->
+<ellipse cx="240" cy="210" rx="200" ry="70" transform="rotate(-24 240 210)" opacity="0.7"/>  <!-- орбіта 1 -->
+<ellipse cx="240" cy="210" rx="170" ry="130" transform="rotate(30 240 210)" opacity="0.4"/>  <!-- орбіта 2 -->
+<circle cx="88" cy="134" r="6" fill="#fff"/>          <!-- супутники -->
+<circle cx="392" cy="276" r="5" fill="#fff"/>
+<circle cx="360" cy="98" r="4" fill="#fff"/>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- ================= ROUND ================= -->
+<!-- class="bg-round": фонову картинку задає style.css -->
+<section id="round" class="bg-round" style="min-height: 720px; box-sizing: border-box; padding: 64px 48px; border-top: 1px solid #1F1F1F; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-end;">
+<div style="flex: 0 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+<h2 style="margin: 0; font-weight: 600; font-size: 44px; line-height: 1.1; letter-spacing: 0.08em; text-transform: uppercase;">Orbita Round</h2>
+<p style="margin: 0; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: #A8A8A8;">Класична кругла антена</p>
+<p style="margin: 0; max-width: 520px; color: #D4D4D4;">Універсальний варіант для дому та дачі. Кругла тарілка на стійкій опорі, яку легко поставити на землі, даху чи терасі.</p>
+{# "Замовити" тепер просто посилання на сторінку товару (маршрут product_page в app.py) #}
+<div><a href="{{ url_for('product_page', slug='round') }}" style="min-height: 52px; box-sizing: border-box; padding: 0 36px; display: inline-flex; align-items: center; border: 1px solid #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #fff; font-family: inherit;">Замовити</a></div>
+</div>
+</section>
+
+<!-- ================= PANEL (текст зліва) ================= -->
+<section id="panel" class="bg-panel" style="min-height: 720px; box-sizing: border-box; padding: 64px 48px; border-top: 1px solid #1F1F1F; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-start;">
+<div style="flex: 0 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+<h2 style="margin: 0; font-weight: 600; font-size: 44px; line-height: 1.1; letter-spacing: 0.08em; text-transform: uppercase;">Orbita Panel</h2>
+<p style="margin: 0; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: #A8A8A8;">Прямокутна панель підвищеної продуктивності</p>
+<p style="margin: 0; max-width: 520px; color: #D4D4D4;">Для складних умов прийому: щільна забудова, дерева, віддалені місцевості. Висока панель на опорі краще «бачить» небо.</p>
+<div><a href="{{ url_for('product_page', slug='panel') }}" style="min-height: 52px; box-sizing: border-box; padding: 0 36px; display: inline-flex; align-items: center; border: 1px solid #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #fff; font-family: inherit;">Замовити</a></div>
+</div>
+</section>
+
+<!-- ================= FLAT ================= -->
+<section id="flat" class="bg-flat" style="min-height: 720px; box-sizing: border-box; padding: 64px 48px; border-top: 1px solid #1F1F1F; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-end;">
+<div style="flex: 0 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+<h2 style="margin: 0; font-weight: 600; font-size: 44px; line-height: 1.1; letter-spacing: 0.08em; text-transform: uppercase;">Orbita Flat</h2>
+<p style="margin: 0; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: #A8A8A8;">Плоска антена для використання в русі</p>
+<p style="margin: 0; max-width: 520px; color: #D4D4D4;">Низькопрофільна антена для автомобіля, фургона чи човна. Дає змогу залишатися на зв'язку в дорозі.</p>
+<div><a href="{{ url_for('product_page', slug='flat') }}" style="min-height: 52px; box-sizing: border-box; padding: 0 36px; display: inline-flex; align-items: center; border: 1px solid #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #fff; font-family: inherit;">Замовити</a></div>
+</div>
+</section>
+
+<!-- ================= КАТАЛОГ: три картки ================= -->
+<section id="catalog" style="box-sizing: border-box; padding: 96px 48px; background: #0B0B0B; border-top: 1px solid #1F1F1F; display: flex; flex-direction: column; gap: 48px;">
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<h2 style="margin: 0; font-weight: 600; font-size: 44px; line-height: 1.1; letter-spacing: 0.08em; text-transform: uppercase;">Каталог</h2>
+<p style="margin: 0; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: #A8A8A8;">Три моделі для різних завдань</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px;">
+
+<!-- ---------- КАРТКА ROUND ---------- -->
+<article class="pcard" style="flex: 1 1 480px; min-width: 0; box-sizing: border-box; border: 1px solid #1F1F1F; background: #0B0B0B; display: flex; flex-direction: column;">
+<div style="height: 300px; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center;">
+<!-- 3D-модель: orbita-gl.js бачить gl3d, читає data-model і малює. Усередині запасний CSS-варіант (не чіпай) -->
+<div class="gl3d" data-model="round" data-alt="Тривимірна модель круглої антени Orbita Round на штативі, що обертається" style="width: 100%; height: 100%;"><div class="stage" role="img" aria-label="Кругла антена, тривимірна модель, що обертається"><div class="obj3d">
+<div class="b3" style="left:124px;top:150px;--w:12px;--h:52px;--d:12px;--c1:#3A4357;--c2:#2A3142;--c3:#323A4D;--c4:#272D3C;--c5:#4A546B;--c6:#1F2430"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div>
+<div class="b3" style="left:85px;top:202px;--w:90px;--h:8px;--d:60px;--c1:#2A3142;--c2:#202636;--c3:#252B3A;--c4:#1F2430;--c5:#3A4357;--c6:#161A24"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div>
+<i class="dk" style="transform:translateZ(-9px);background:#6F7A98"></i>
+<i class="dk" style="transform:translateZ(-6px);background:#7D88A6"></i>
+<i class="dk" style="transform:translateZ(-3px);background:#8D97B3"></i>
+<i class="dk" style="transform:translateZ(0px);background:#9AA4C0"></i>
+<i class="dk" style="transform:translateZ(3px);background:#A8B2CB"></i>
+<i class="dk" style="transform:translateZ(6px);background:#B7C0D6"></i>
+<i class="dk" style="transform:translateZ(9px);background:radial-gradient(circle at 35% 30%,#FFFFFF,#DDE3F3 55%,#B4BED8)"></i>
+<i class="dk" style="transform:translateZ(10px);left:80px;top:30px;width:100px;height:100px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)"></i>
+</div></div></div>
+</div>
+<div style="padding: 32px; display: flex; flex-direction: column; gap: 16px; flex: 1;">
+<h3 style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: 0.1em; text-transform: uppercase;">Orbita Round</h3>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #A8A8A8;">Класична кругла антена</p>
+<p style="margin: 0; color: #D4D4D4;">Універсальний варіант для дому та дачі. Кругла тарілка на стійкій опорі, яку легко поставити на землі, даху чи терасі.</p>
+<ul style="margin: 0; padding: 0 0 0 20px; color: #A8A8A8; display: flex; flex-direction: column; gap: 6px;">
+<li>Для щоденного інтернету вдома</li>
+<li>Проста установка без складного монтажу</li>
+<li>Роутер і кабелі в комплекті</li>
+</ul>
+</div>
+</article>
+
+<!-- ---------- КАРТКА PANEL ---------- -->
+<article class="pcard" style="flex: 1 1 480px; min-width: 0; box-sizing: border-box; border: 1px solid #1F1F1F; background: #0B0B0B; display: flex; flex-direction: column;">
+<div style="height: 300px; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center;">
+<div class="gl3d" data-model="panel" data-alt="Тривимірна модель антени Orbita Panel на штативі, що обертається" style="width: 100%; height: 100%;"><div class="stage" role="img" aria-label="Прямокутна панель, тривимірна модель, що обертається"><div class="obj3d">
+<div class="b3" style="left:125px;top:154px;--w:10px;--h:44px;--d:10px;--c1:#3A4357;--c2:#2A3142;--c3:#323A4D;--c4:#272D3C;--c5:#4A546B;--c6:#1F2430"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div>
+<div class="b3" style="left:95px;top:198px;--w:70px;--h:8px;--d:50px;--c1:#2A3142;--c2:#202636;--c3:#252B3A;--c4:#1F2430;--c5:#3A4357;--c6:#161A24"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div>
+<div class="b3" style="left:75px;top:14px;--w:110px;--h:140px;--d:14px"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div>
+</div></div></div>
+</div>
+<div style="padding: 32px; display: flex; flex-direction: column; gap: 16px; flex: 1;">
+<h3 style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: 0.1em; text-transform: uppercase;">Orbita Panel</h3>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #A8A8A8;">Прямокутна панель підвищеної продуктивності</p>
+<p style="margin: 0; color: #D4D4D4;">Для складних умов прийому: щільна забудова, дерева, віддалені місцевості. Висока панель на опорі краще «бачить» небо.</p>
+<ul style="margin: 0; padding: 0 0 0 20px; color: #A8A8A8; display: flex; flex-direction: column; gap: 6px;">
+<li>Для ділянок із перешкодами навколо</li>
+<li>Підходить для великих будинків і офісів</li>
+<li>Опора й кабелі в комплекті</li>
+</ul>
+</div>
+</article>
+
+<!-- ---------- КАРТКА FLAT ---------- -->
+<article class="pcard" style="flex: 1 1 480px; min-width: 0; box-sizing: border-box; border: 1px solid #1F1F1F; background: #0B0B0B; display: flex; flex-direction: column;">
+<div style="height: 300px; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center;">
+<div class="gl3d" data-model="flat" data-alt="Тривимірна модель плоскої антени Orbita Flat, що обертається" style="width: 100%; height: 100%;"><div class="stage" role="img" aria-label="Плоска антена, тривимірна модель, що обертається"><div class="obj3d">
+<div class="b3" style="left:80px;top:116px;--w:100px;--h:14px;--d:70px;--c1:#2A3142;--c2:#202636;--c3:#252B3A;--c4:#1F2430;--c5:#3A4357;--c6:#161A24"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div>
+<div class="b3" style="left:40px;top:100px;--w:180px;--h:16px;--d:120px"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div>
+</div></div></div>
+</div>
+<div style="padding: 32px; display: flex; flex-direction: column; gap: 16px; flex: 1;">
+<h3 style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: 0.1em; text-transform: uppercase;">Orbita Flat</h3>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #A8A8A8;">Плоска антена для використання в русі</p>
+<p style="margin: 0; color: #D4D4D4;">Низькопрофільна антена для автомобіля, фургона чи човна. Дає змогу залишатися на зв'язку в дорозі.</p>
+<ul style="margin: 0; padding: 0 0 0 20px; color: #A8A8A8; display: flex; flex-direction: column; gap: 6px;">
+<li>Монтаж на дах транспорту</li>
+<li>Плоский корпус не заважає в русі</li>
+<li>Для кемперів, човнів і службових авто</li>
+</ul>
+</div>
+</article>
+
+</div>
+</section>
+
+<!-- ================= FOOTER (контакти поки заглушки) ================= -->
+<footer id="contacts" style="box-sizing: border-box; padding: 40px 48px; border-top: 1px solid #1F1F1F; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;">
+<span style="font-weight: 600; letter-spacing: 0.35em; font-size: 16px;">ORBITA</span>
+<div style="display: flex; flex-wrap: wrap; gap: 28px;">
+<a href="mailto:bolpdgrpmo@gmail.com">bolpdgrpmo@gmail.com</a>   <!-- клік відкриває лист на цю пошту -->
+<a href="tel:+380638743551">0638743551</a>                        <!-- на телефоні клік набирає номер -->
+</div>
+<span style="color: #A8A8A8;">© 2026 Orbita</span>
+</footer>
+
+</div>
+
+<!-- Скрипти в кінці, щоб сторінка з'являлась швидше -->
+<script src="{{ url_for('static', filename='js/orbita-gl.js') }}"></script>  <!-- малює 3D -->
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>        <!-- решта логіки -->
+</body>
+</html>

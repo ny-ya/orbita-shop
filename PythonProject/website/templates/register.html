@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Реєстрація — Orbita</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="login-page">
+<form method="post" class="login-box">
+  <h1>Реєстрація</h1>
+  {# Помилки валідації з register() #}
+  {% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {# value="{{ username or '' }}": після помилки підставляємо те, що користувач уже ввів. Паролі назад не повертаємо #}
+  <label>Логін <input name="username" value="{{ username or '' }}" required autofocus></label>
+  <label>Пошта <input name="email" type="email" value="{{ email or '' }}" required></label>
+  <label>Пароль <input name="password" type="password" required></label>
+  <label>Повтори пароль <input name="password2" type="password" required></label>
+  <button class="btn" type="submit">Створити акаунт</button>
+  <a href="{{ url_for('login') }}">Уже є акаунт? Увійти</a>
+  <a href="{{ url_for('index') }}">← На сайт</a>
+</form>
+</body>
+</html>

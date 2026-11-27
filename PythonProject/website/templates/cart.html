@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кошик — Orbita</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/shop.css') }}">
+</head>
+<body>
+<div class="shop">
+  <h1>Кошик</h1>
+  {% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+
+  {# items це список позицій {slug, product, qty, subtotal}, його передає cart() в app.py #}
+  {% if items %}
+  <table>
+    <tr><th>Товар</th><th>Ціна</th><th>Кількість</th><th>Сума</th><th></th></tr>
+    {% for it in items %}
+    <tr>
+      <td>{{ it.product.name }}</td>
+      <td>{{ it.product.price }} грн</td>
+      <td>
+        {# Кнопки − і + шлють POST на cart_update; що робити, видно з поля action #}
+        <form method="post" action="{{ url_for('cart_update') }}" class="qty">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="product" value="{{ it.slug }}">
+          <button class="btn" name="action" value="minus">−</button>
+          <span>{{ it.qty }}</span>
+          <button class="btn" name="action" value="plus">+</button>
+        </form>
+      </td>
+      <td>{{ it.subtotal }} грн</td>
+      <td>
+        <form method="post" action="{{ url_for('cart_update') }}" class="actions">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="product" value="{{ it.slug }}">
+          <button class="link-btn" name="action" value="remove">Видалити</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <p class="total">Разом: <b>{{ total }} грн</b></p>
+
+  {# Оформлення доступне всім, навіть без входу. Веде на сторінку з формою (checkout в app.py) #}
+  <a class="btn" href="{{ url_for('checkout') }}">Оформити замовлення</a>
+
+  {% else %}
+  <p>Кошик порожній.</p>
+  {% endif %}
+
+  <p><a href="{{ url_for('index') }}#catalog">← Продовжити покупки</a></p>
+</div>
+</body>
+</html>

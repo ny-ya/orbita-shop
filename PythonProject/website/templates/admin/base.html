@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{# block title: кожна сторінка може підставити свій заголовок #}
+<title>{% block title %}Адмін-панель{% endblock %} — Orbita</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+<div class="admin">
+  <!-- Ліве меню -->
+  <aside class="sidebar">
+    <h2>Адмін-панель</h2>
+    {# class="active" підсвічує пункт поточної сторінки (request.endpoint = назва функції) #}
+    <a href="{{ url_for('admin_products') }}" class="{{ 'active' if request.endpoint in ('admin_products','add_product','edit_product') }}">Товари</a>
+        <a href="{{ url_for('admin_orders') }}" class="{{ 'active' if request.endpoint in ('admin_orders','admin_order') }}">Замовлення</a>
+    <a href="{{ url_for('admin_users') }}" class="{{ 'active' if request.endpoint == 'admin_users' }}">Користувачі</a>
+    <a href="{{ url_for('index') }}">← На сайт</a>
+    <!-- Вихід це POST-форма; current_user.username показує, хто увійшов -->
+    <form method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="link-btn" type="submit">Вийти ({{ current_user.username }})</button>
+    </form>
+  </aside>
+  <main>
+    {# Повідомлення про помилки/успіх зверху сторінки #}
+    {% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+    {# Сюди кожна сторінка вставляє свій вміст #}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

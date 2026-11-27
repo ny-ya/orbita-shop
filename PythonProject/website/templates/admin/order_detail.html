@@ -1,0 +1,58 @@
+{% extends "admin/base.html" %}
+{% block title %}Замовлення №{{ order.id }}{% endblock %}
+{% block content %}
+<div class="head">
+  <h1>Замовлення №{{ order.id }}</h1>
+  <a class="btn" href="{{ url_for('admin_orders') }}">← Усі замовлення</a>
+</div>
+
+<div class="actions" style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px;">
+  {# "В кошик": кладе склад цього замовлення в кошик і відкриває оформлення з уже заповненими даними клієнта #}
+  <form method="post" action="{{ url_for('admin_order_to_cart', order_id=order.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn" type="submit">Додати в кошик і оформити</button>
+  </form>
+  {# Видалення з підтвердженням #}
+  <form method="post" action="{{ url_for('admin_order_delete', order_id=order.id) }}" onsubmit="return confirm('Видалити замовлення №{{ order.id }}?');">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn" type="submit">Видалити замовлення</button>
+  </form>
+</div>
+
+<h2>Клієнт і доставка</h2>
+<table>
+  <tr><th>Ім'я</th><td>{{ order.customer_name or "—" }}</td></tr>
+  <tr><th>Телефон</th><td>{{ order.phone or "—" }}</td></tr>
+  <tr><th>Пошта</th><td>{{ order.email or "—" }}</td></tr>
+  <tr><th>Акаунт</th><td>{{ order.user.username if order.user else "гість (без реєстрації)" }}</td></tr>
+  <tr><th>Доставка</th><td>{{ DELIVERY_LABELS.get(order.delivery, order.delivery or "—") }}</td></tr>
+  <tr><th>Місто</th><td>{{ order.city or "—" }}</td></tr>
+  <tr><th>Адреса</th><td>{{ order.address or "—" }}</td></tr>
+  <tr><th>Оплата</th><td>{{ PAYMENT_LABELS.get(order.payment, order.payment or "—") }}</td></tr>
+  <tr><th>Коментар</th><td>{{ order.comment or "—" }}</td></tr>
+  <tr><th>Дата</th><td>{{ order.created_at.strftime("%d.%m.%Y %H:%M") if order.created_at }}</td></tr>
+</table>
+
+<h2>Склад замовлення</h2>
+<table>
+  <tr><th>Товар</th><th>Ціна</th><th>Кількість</th><th>Сума</th></tr>
+  {% for i in order.items %}
+  <tr><td>{{ i.product.name }}</td><td>{{ i.price }} грн</td><td>{{ i.quantity }}</td><td>{{ i.price * i.quantity }} грн</td></tr>
+  {% endfor %}
+  <tr><th colspan="3">Разом</th><th>{{ order.total }} грн</th></tr>
+</table>
+
+<h2>Статус</h2>
+{# Форма шле POST на admin_order_status; обраний пункт відразу стає статусом замовлення #}
+<form method="post" action="{{ url_for('admin_order_status', order_id=order.id) }}" class="form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Статус
+    <select name="status">
+      {% for code, label in STATUS_LABELS.items() %}
+      <option value="{{ code }}" {{ 'selected' if order.status == code }}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <div class="row"><button class="btn" type="submit">Зберегти статус</button></div>
+</form>
+{% endblock %}

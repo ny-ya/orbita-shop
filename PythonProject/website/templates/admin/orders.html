@@ -1,0 +1,36 @@
+{% extends "admin/base.html" %}
+{% block title %}Замовлення{% endblock %}
+{% block content %}
+<div class="head">
+  <h1>Замовлення</h1>
+  {# Нове замовлення вручну (наприклад, клієнт замовив телефоном): обираємо антену на сайті й оформлюємо #}
+  <a class="btn" href="{{ url_for('index') }}#catalog">+ Нове замовлення</a>
+</div>
+<table>
+  <tr><th>№</th><th>Клієнт</th><th>Телефон</th><th>Склад</th><th>Місто</th><th>Статус</th><th>Сума</th><th>Дата</th><th></th></tr>
+  {% for o in orders %}
+  <tr>
+    <td>{{ o.id }}</td>
+    {# Ім'я з форми оформлення; для старих замовлень без імені беремо логін, інакше "гість" #}
+    <td>{{ o.customer_name or (o.user.username if o.user else "гість") }}</td>
+    <td>{{ o.phone or "—" }}</td>
+    {# Склад: усі позиції через кому, наприклад "Orbita Round × 2, Orbita Panel × 1" #}
+    <td>{% for i in o.items %}{{ i.product.name }} × {{ i.quantity }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+    <td>{{ o.city or "—" }}</td>
+    <td>{{ STATUS_LABELS.get(o.status, o.status) }}</td>   {# код статусу в українську назву #}
+    <td>{{ o.total }} грн</td>
+    <td>{{ o.created_at.strftime("%d.%m.%Y %H:%M") if o.created_at }}</td>
+    <td class="actions">
+      <a href="{{ url_for('admin_order', order_id=o.id) }}">Відкрити</a>
+      {# Видалення: спершу питаємо підтвердження (onsubmit), щоб не видалити випадково #}
+      <form method="post" action="{{ url_for('admin_order_delete', order_id=o.id) }}" onsubmit="return confirm('Видалити замовлення №{{ o.id }}?');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="link-btn" type="submit">Видалити</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="9">Замовлень ще немає</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

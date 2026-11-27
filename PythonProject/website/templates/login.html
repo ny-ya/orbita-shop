@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вхід — Orbita</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="login-page">   <!-- login-page центрує форму посеред екрана -->
+<!-- Без action форма шле POST на ту саму адресу (/login), тобто в login() в app.py -->
+<form method="post" class="login-box">
+  <h1>Вхід</h1>
+  {# Сюди потрапляє "Невірний логін або пароль" з flash() #}
+  {% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">   <!-- захист від CSRF -->
+  <!-- name="username"/"password": під цими іменами app.py читає значення; required: порожнє не відправиш -->
+  <label>Логін <input name="username" required autofocus></label>
+  <label>Пароль <input name="password" type="password" required></label>
+  <button class="btn" type="submit">Увійти</button>
+  <a href="{{ url_for('index') }}">← На сайт</a>
+  <a href="{{ url_for('register') }}">Немає акаунта? Зареєструватися</a>
+</form>
+</body>
+</html>

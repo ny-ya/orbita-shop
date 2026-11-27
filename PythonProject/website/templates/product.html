@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ info.title }} — Orbita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">   {# стилі головної і 3D-моделі #}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/shop.css') }}">    {# стилі цієї сторінки #}
+</head>
+<body>
+<div class="pd">
+
+  <!-- ШАПКА: така сама, як на головній -->
+  <header class="pd-header">
+    <a href="{{ url_for('index') }}" class="pd-logo">ORBITA</a>
+    <nav class="pd-nav" aria-label="Головне меню">
+      {# Посилання на сторінки антен; поточна підсвічується білим (class="on") #}
+      <a href="{{ url_for('product_page', slug='round') }}" class="{{ 'on' if slug == 'round' }}">Round</a>
+      <a href="{{ url_for('product_page', slug='panel') }}" class="{{ 'on' if slug == 'panel' }}">Panel</a>
+      <a href="{{ url_for('product_page', slug='flat') }}" class="{{ 'on' if slug == 'flat' }}">Flat</a>
+      <a href="{{ url_for('index') }}#catalog">Каталог</a>
+    </nav>
+    <div class="pd-nav">
+      {% if current_user.is_authenticated %}
+      {% if current_user.is_admin %}<a href="{{ url_for('admin_products') }}">Адмін-панель</a>{% endif %}
+      <form method="post" action="{{ url_for('logout') }}" style="margin: 0;"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="pd-linkbtn">Вийти</button></form>
+      {% else %}
+      <a href="{{ url_for('login') }}">Увійти</a>
+      <a href="{{ url_for('register') }}">Реєстрація</a>
+      {% endif %}
+      <a href="{{ url_for('cart') }}">Кошик</a>
+    </div>
+  </header>
+
+  <!-- ОСНОВНА ЧАСТИНА: зліва велика 3D-модель, справа інформація -->
+  <section class="pd-main">
+
+    <div class="pd-model">
+      {# include вставляє вміст model3d.html; змінна slug передається автоматично #}
+      {% include "model3d.html" %}
+    </div>
+
+    <div class="pd-info">
+      <p class="pd-eyebrow">{{ info.subtitle }}</p>
+      <h1>{{ info.title }}</h1>
+
+      {# ЦІНА: одразу під назвою, поруч з інформацією про товар #}
+      {% if product %}
+      <div class="pd-priceblock">
+        <span class="pd-eyebrow">Ціна</span>
+        <span class="pd-price">{{ '%.0f'|format(product.price) }} ₴</span>   {# '%.0f' прибирає копійки: 4900.00 -> 4900 #}
+      </div>
+      {% endif %}
+
+      <p class="pd-text">{{ info.description }}</p>
+
+      <h2>Характеристики</h2>
+      <table class="pd-specs">
+        {# specs це список пар (назва, значення) з PRODUCT_INFO в app.py #}
+        {% for name, value in info.specs %}
+        <tr><td>{{ name }}</td><td>{{ value }}</td></tr>
+        {% endfor %}
+      </table>
+
+      <ul class="pd-features">
+        {% for f in info.features %}<li>{{ f }}</li>{% endfor %}
+      </ul>
+
+      {# Форма: кількість і кнопка-хрестик. Оформлення замовлення тут нема, воно лише в кошику #}
+      <form method="post" action="{{ url_for('cart_add') }}" class="pd-buy">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">   {# захист форми #}
+        <input type="hidden" name="product" value="{{ slug }}">              {# яка антена #}
+
+        <label class="pd-qty">
+          <span class="pd-eyebrow">Кількість</span>
+          <input type="number" name="qty" value="1" min="1" max="99">         {# скільки штук #}
+        </label>
+
+        {# Кнопка виглядає як хрестик; при наведенні розкривається в "Додати у кошик".
+           name="go" value="cart" каже серверу: просто додати в кошик (без переходу на оформлення) #}
+        <button type="submit" name="go" value="cart" id="pdx" class="pd-x" aria-label="Додати у кошик">
+          <span class="xi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 L20 20 M20 4 L4 20"/></svg></span>
+          <span class="xt">Додати у кошик</span>
+        </button>
+      </form>
+
+      <a href="{{ url_for('index') }}#catalog" class="pd-back">← До каталогу</a>
+    </div>
+  </section>
+
+  <!-- ПІДВАЛ: такий самий, як на головній -->
+  <footer class="pd-footer">
+    <span class="pd-logo" style="font-size: 16px;">ORBITA</span>
+        <div class="pd-nav">
+      <a href="mailto:bolpdgrpmo@gmail.com">bolpdgrpmo@gmail.com</a>   {# клік відкриває лист на цю пошту #}
+      <a href="tel:+380638743551">0638743551</a>                        {# на телефоні клік набирає номер #}
+    </div>
+    <span class="pd-gray">© 2026 Orbita</span>
+  </footer>
+</div>
+
+<script src="{{ url_for('static', filename='js/orbita-gl.js') }}"></script>   {# бібліотека 3D (моделі вбудовані в неї) #}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>        {# запускає 3D у блоці .gl3d, як у каталозі #}
+<script>
+  // Поведінка хрестика на телефоні (на ПК він розкривається сам при наведенні мишки, це робить CSS)
+  (function () {
+    var b = document.getElementById('pdx');                       // наша кнопка-хрестик
+    if (!b || !window.matchMedia('(hover: none)').matches) return; // якщо це ПК з мишкою, нічого не робимо
+    setTimeout(function () { b.classList.add('open'); }, 5000);   // через 5 секунд на сторінці розкриваємо кнопку
+    b.addEventListener('click', function (e) {                    // перший дотик лише розкриває,
+      if (!b.classList.contains('open')) {                        // а другий уже додає в кошик
+        e.preventDefault();
+        b.classList.add('open');
+      }
+    });
+  })();
+</script>
+</body>
+</html>

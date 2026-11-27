@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap');
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Barlow', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background: #000;
+  color: #fff;
+}
+a { color: #fff; text-decoration: none; }
+
+/* ---------- каркас ---------- */
+.admin { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: #000;
+  border-right: 1px solid #1F1F1F;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sidebar h2 {
+  margin: 0 0 32px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+.sidebar a, .sidebar .link-btn {
+  color: #A8A8A8;
+  padding: 12px 0;
+  border-bottom: 1px solid #1F1F1F;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-align: left;
+  transition: color .2s;
+}
+.sidebar a:hover, .sidebar .link-btn:hover { color: #fff; background: none; }
+.sidebar a.active { color: #fff; background: none; font-weight: 600; border-bottom-color: #fff; }
+.sidebar form { margin: 24px 0 0; }
+.sidebar .link-btn { width: 100%; border-bottom: 0; }
+
+main { flex: 1; padding: 48px; min-width: 0; background: #0B0B0B; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+h1 {
+  margin: 0 0 32px;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- кнопки ---------- */
+.btn {
+  min-height: 48px;
+  padding: 0 28px;
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.btn:hover { background: #fff; color: #000; }
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ---------- статистика ---------- */
+.stats { display: flex; gap: 24px; margin: 0 0 32px; flex-wrap: wrap; }
+.stats div {
+  background: #000;
+  border: 1px solid #1F1F1F;
+  padding: 20px 28px;
+  min-width: 200px;
+}
+.stats b { display: block; font-size: 36px; font-weight: 600; letter-spacing: 0.05em; }
+.stats span {
+  color: #A8A8A8;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ---------- таблиці ---------- */
+table { width: 100%; border-collapse: collapse; background: #000; border: 1px solid #1F1F1F; }
+th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #1F1F1F; }
+th {
+  background: #0B0B0B;
+  color: #A8A8A8;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+tbody tr:hover { background: #0B0B0B; }
+td { color: #D4D4D4; }
+
+.actions { display: flex; gap: 20px; align-items: center; }
+.actions form { margin: 0; }
+.actions a, .actions .link-btn {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #555;
+  padding-bottom: 2px;
+  transition: border-color .2s;
+}
+.actions a:hover, .actions .link-btn:hover { border-bottom-color: #fff; }
+
+/* ---------- повідомлення ---------- */
+.flash {
+  background: #000;
+  border: 1px solid #fff;
+  padding: 14px 18px;
+  margin: 0 0 24px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+/* ---------- форми ---------- */
+.form { display: flex; flex-direction: column; gap: 20px; max-width: 520px; }
+.form label, .login-box label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #A8A8A8;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.form input, .form select, .form textarea, .login-box input {
+  padding: 14px;
+  background: #000;
+  color: #fff;
+  border: 1px solid #1F1F1F;
+  border-radius: 0;
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: normal;
+  text-transform: none;
+  transition: border-color .2s;
+}
+.form input:focus, .form select:focus, .form textarea:focus, .login-box input:focus {
+  outline: none;
+  border-color: #fff;
+}
+.form input[type="checkbox"] { width: 18px; height: 18px; accent-color: #fff; }
+.row { display: flex; gap: 16px; align-items: center; }
+
+/* ---------- сторінка входу ---------- */
+.login-page { display: grid; place-items: center; min-height: 100vh; background: #000; }
+.login-box {
+  background: #0B0B0B;
+  border: 1px solid #1F1F1F;
+  padding: 40px;
+  width: min(400px, 92vw);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.login-box h1 { margin: 0 0 8px; font-size: 32px; }
+.login-box a {
+  color: #A8A8A8;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.login-box a:hover { color: #fff; }
+
+@media (max-width: 720px) {
+  .admin { flex-direction: column; }
+  .sidebar { width: 100%; border-right: 0; border-bottom: 1px solid #1F1F1F; }
+  main { padding: 24px 16px; }
+  h1 { font-size: 28px; }
+}

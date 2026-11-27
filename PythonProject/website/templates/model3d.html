@@ -1,0 +1,24 @@
+{# Вставляється в product.html через include. Змінна slug (round/panel/flat) приходить звідти #}
+<div class="gl3d" data-model="{{ slug }}" data-alt="Тривимірна модель {{ slug }}" style="width: 100%; height: 100%;">{# main.js запускає тут справжнє 3D за data-model #}
+<div class="stage" role="img" aria-label="Тривимірна модель, що обертається"><div class="obj3d">
+{# Запасний варіант на CSS: видно, якщо 3D-скрипт не завантажився #}
+{% if slug == 'round' %}
+<div class="b3" style="left:124px;top:150px;--w:12px;--h:52px;--d:12px;--c1:#3A4357;--c2:#2A3142;--c3:#323A4D;--c4:#272D3C;--c5:#4A546B;--c6:#1F2430"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div>
+<div class="b3" style="left:85px;top:202px;--w:90px;--h:8px;--d:60px;--c1:#2A3142;--c2:#202636;--c3:#252B3A;--c4:#1F2430;--c5:#3A4357;--c6:#161A24"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div>
+<i class="dk" style="transform:translateZ(-9px);background:#6F7A98"></i>
+<i class="dk" style="transform:translateZ(-6px);background:#7D88A6"></i>
+<i class="dk" style="transform:translateZ(-3px);background:#8D97B3"></i>
+<i class="dk" style="transform:translateZ(0px);background:#9AA4C0"></i>
+<i class="dk" style="transform:translateZ(3px);background:#A8B2CB"></i>
+<i class="dk" style="transform:translateZ(6px);background:#B7C0D6"></i>
+<i class="dk" style="transform:translateZ(9px);background:radial-gradient(circle at 35% 30%,#FFFFFF,#DDE3F3 55%,#B4BED8)"></i>
+<i class="dk" style="transform:translateZ(10px);left:80px;top:30px;width:100px;height:100px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)"></i>
+{% elif slug == 'panel' %}
+<div class="b3" style="left:125px;top:154px;--w:10px;--h:44px;--d:10px;--c1:#3A4357;--c2:#2A3142;--c3:#323A4D;--c4:#272D3C;--c5:#4A546B;--c6:#1F2430"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div>
+<div class="b3" style="left:95px;top:198px;--w:70px;--h:8px;--d:50px;--c1:#2A3142;--c2:#202636;--c3:#252B3A;--c4:#1F2430;--c5:#3A4357;--c6:#161A24"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div>
+<div class="b3" style="left:75px;top:14px;--w:110px;--h:140px;--d:14px"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div>
+{% elif slug == 'flat' %}
+<div class="b3" style="left:80px;top:116px;--w:100px;--h:14px;--d:70px;--c1:#2A3142;--c2:#202636;--c3:#252B3A;--c4:#1F2430;--c5:#3A4357;--c6:#161A24"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div>
+<div class="b3" style="left:40px;top:100px;--w:180px;--h:16px;--d:120px"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div>
+{% endif %}
+</div></div></div>

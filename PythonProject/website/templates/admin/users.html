@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+{% block title %}Користувачі{% endblock %}
+{% block content %}
+<h1>Користувачі</h1>
+<table>
+  <tr><th>ID</th><th>Логін</th><th>Пошта</th><th>Роль</th><th>Реєстрація</th></tr>
+  {% for u in users %}
+  <tr>
+    <td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.email }}</td>
+    <td>{{ "адміністратор" if u.is_admin else "клієнт" }}</td>   {# за прапорцем is_admin #}
+    <td>{{ u.created_at.strftime("%d.%m.%Y") if u.created_at }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

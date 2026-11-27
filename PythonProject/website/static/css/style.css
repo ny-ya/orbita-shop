@@ -1,0 +1,41 @@
+body{margin:0;background:#000}
+a{color:#fff;text-decoration:none}
+a:hover{color:#A8A8A8}
+.pcard{position:relative;transition:transform .35s ease,border-color .35s ease,background-color .35s ease,box-shadow .35s ease}
+.pcard:hover{transform:translateY(-14px) scale(1.06);border-color:#fff;background:#111;box-shadow:0 24px 60px rgba(255,255,255,.14);z-index:2}
+.stage{width:260px;height:220px;perspective:900px}
+.obj3d{position:relative;width:260px;height:220px;transform-style:preserve-3d;animation:orbspin3d 10s linear infinite}
+.pcard:hover .obj3d{animation-duration:2.5s}
+@keyframes orbspin3d{from{transform:rotateX(-16deg) rotateY(0deg)}to{transform:rotateX(-16deg) rotateY(360deg)}}
+.obj3d i{position:absolute;display:block}
+.b3{position:absolute;width:var(--w);height:var(--h);transform-style:preserve-3d}
+.b3 i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.b3 .f{left:0;top:0;width:var(--w);height:var(--h);background:var(--c1,#F2F5FF);transform:translateZ(calc(var(--d) / 2))}
+.b3 .k{left:0;top:0;width:var(--w);height:var(--h);background:var(--c2,#C9D2EA);transform:rotateY(180deg) translateZ(calc(var(--d) / 2))}
+.b3 .l{left:calc((var(--w) - var(--d)) / 2);top:0;width:var(--d);height:var(--h);background:var(--c3,#B3BEDB);transform:rotateY(-90deg) translateZ(calc(var(--w) / 2))}
+.b3 .r{left:calc((var(--w) - var(--d)) / 2);top:0;width:var(--d);height:var(--h);background:var(--c4,#A3AFD0);transform:rotateY(90deg) translateZ(calc(var(--w) / 2))}
+.b3 .t{left:0;top:calc((var(--h) - var(--d)) / 2);width:var(--w);height:var(--d);background:var(--c5,#FFFFFF);transform:rotateX(90deg) translateZ(calc(var(--h) / 2))}
+.b3 .u{left:0;top:calc((var(--h) - var(--d)) / 2);width:var(--w);height:var(--d);background:var(--c6,#7D88A6);transform:rotateX(-90deg) translateZ(calc(var(--h) / 2))}
+.dk{left:55px;top:5px;width:150px;height:150px;border-radius:50%}
+.bg-panel{background-color:#0B0B0B;background-image:linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.15) 45%,rgba(0,0,0,0) 100%),url(../images/bg-panel.jpg);background-size:cover,cover;background-position:center,center;background-repeat:no-repeat}
+.pcard{overflow:hidden}
+.pcard::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.14),rgba(255,255,255,0));transform:skewX(-15deg);pointer-events:none}
+.pcard:hover::after{left:130%;transition:left .9s ease}
+.pcard:hover .stage{animation:orbfloat 2.4s ease-in-out infinite}
+@keyframes orbfloat{0%,100%{transform:scale(1.14) translateY(0)}50%{transform:scale(1.14) translateY(-8px)}}
+.pcard li{transition:transform .35s ease,color .35s ease}
+.pcard:hover li{transform:translateX(8px);color:#fff}
+.pcard:hover li:nth-child(2){transition-delay:.06s}
+.pcard:hover li:nth-child(3){transition-delay:.12s}
+.pcard h3{transition:letter-spacing .35s ease}
+.pcard:hover h3{letter-spacing:.16em}
+.pcard a{transition:background-color .3s ease,color .3s ease}
+.pcard:hover a,.pcard a:hover{background:#fff;color:#000}
+.bg-flat{background-color:#0B0B0B;background-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.8) 100%),url(../images/bg-flat.png);background-size:cover,cover;background-position:center,center 65%;background-repeat:no-repeat}
+.bg-round{background-color:#0B0B0B;background-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.8) 100%),url(../images/bg-round.png);background-size:cover,125% auto;background-position:center,100% 50%;background-repeat:no-repeat}
+.pcard:hover .pmore{opacity:1;transform:translateX(0)}
+.pmore{opacity:.5;transform:translateX(-6px);transition:opacity .35s ease,transform .35s ease}
+@media (prefers-reduced-motion: reduce){.pcard,.pmore{transition:none}.pcard:hover{transform:none}.pcard::after{display:none}.pcard:hover .stage{animation:none}.pcard:hover li{transform:none}.obj3d,.pcard:hover .obj3d{animation:none;transform:rotateX(-16deg) rotateY(-30deg)}}
+
+.pcard button{transition:background-color .3s ease,color .3s ease}
+.pcard:hover button,.pcard button:hover{background:#fff!important;color:#000!important}
